@@ -24,6 +24,30 @@
           "value": "该猜想把环面图中最大单一基数层的独立集数的每格指数增长率，与普通正方形棋盘的铺砌数的每格指数增长率联系起来。"
         }
       },
+      "review": {
+        "boundary_cases": "The first toroidal side is three and gives the complete graph on nine vertices. Distinctness excludes loops, degree zero remains in the maximum, and m equal to one has the unique all-unit tiling.",
+        "correspondence": {
+          "conclusion": "The area root of the toroidal peak coefficient converges to the independently defined ordinary tiling growth constant through every sufficiently large side.",
+          "correspondence": "The finite powerset filter gives the cardinality coefficients, the finite supremum selects their peak, and the absolute-error tail expresses convergence to the independently defined tiling limit.",
+          "definitions": "The vertex set is the square of a bounded integer range. Each cyclic distance is the smaller of the direct coordinate gap and its complement. The reference count uses disjoint two-by-two squares on an ordinary board and unit completion.",
+          "hypotheses": "Toroidal sides are integers at least three and ordinary tiling sides are positive integers. An arbitrary real tolerance in the limit formulation is strictly positive.",
+          "reviewer": "site-review-fIqpt5YqLA8fP53wznlfKH2HFFb9cdGNsPR10su_BoY",
+          "scope": "The registered target answers the May 6 convergence conjecture. The numerical enclosure and the conventional partition-type bijection are separate questions with their own proof obligations.",
+          "source_statement": "OEIS A394697 NAME takes the largest coefficient on the toroidal king graph. OFFSET starts at three and COMMENTS gives the conjecture that its square-area root tends to A247413."
+        },
+        "dependencies": "The statement uses finite subsets, finite maxima, real powers and the atTop limit. The cited convergence declaration establishes convergence of the tiling roots in its proof of the named constant comparison.",
+        "domains": "Board sides, coordinates and vertex cardinalities use natural numbers. Roots, their limiting value and the tolerance are real numbers. Coordinates and cardinalities are bounded by the respective finite ranges.",
+        "evidence": {
+          "audit_sha256": "42e73ccd80326e82fedc31149236a43cdac41ac4ab03c26c68cbe22438f22e4a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e43e305a5bb25327880d1d5d81a147c7ba79ce3ef3205744b63dcd0f4e656bb6"
+        },
+        "nonvacuity": "Admissible integer sides are unbounded, the empty independent set gives a positive peak, and the empty placement of large tiles gives a positive tiling count.",
+        "preparer": "site-publication-f19e9c5988d552b30752181e0ae60e88a0f996d1",
+        "reviewer": "site-review-fIqpt5YqLA8fP53wznlfKH2HFFb9cdGNsPR10su_BoY",
+        "source_sha256": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c",
+        "target_digest": "4c1615d7c1676152c6da2af71b5945c79a04240e151963406837f49cda9dd92a"
+      },
       "source": {
         "authors": [
           "Vaclav Kotesovec"
@@ -34,7 +58,7 @@
         "revision": "f19e9c5988d552b30752181e0ae60e88a0f996d1",
         "sha256": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "4c1615d7c1676152c6da2af71b5945c79a04240e151963406837f49cda9dd92a"
     }
   }
