@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At the first admissible side n equals three, the Cartesian product is the grid of nine distinct vertices.",
+      "clause": "torus-board",
+      "conclusion": "This clause fixes the vertex set on which the toroidal adjacency and the independent-set counts are evaluated.",
+      "definitions": "The Cartesian product of two copies of Finset.range n gives exactly the ordered pairs of coordinates from zero to n minus one.",
+      "dependencies": "The vertex set uses Mathlib finite ranges and their Cartesian product over natural coordinates.",
+      "hypotheses": "The graph construction is total as code, and the final threshold imposes the source condition on every side used in the limit.",
+      "nonvacuity": "Every allowed board contains the vertex with both coordinates zero and has n squared vertices.",
+      "quantifiers": "The source board is specified for each integer side n at least three, represented by a natural side in Lean.",
+      "scope_and_credit": "OEIS A394697 NAME specifies an n by n toroidal king graph and OFFSET starts the sequence at three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality of vertices is excluded. Coordinates zero and n minus one have cyclic gap one across the seam.",
+      "clause": "torus-adjacency",
+      "conclusion": "The vertices are adjacent exactly when the pair is distinct and both cyclic coordinate distances are at most one.",
+      "definitions": "The sum of the two truncated natural differences is the absolute gap. Taking its minimum with the complementary gap gives cyclic distance.",
+      "dependencies": "The adjacency predicate uses the bounded coordinates from a394697Board and is fed to the independent-subset filter.",
+      "hypotheses": "Both coordinates lie in Finset.range n, so the gap is below n and the complementary natural subtraction agrees with ordinary subtraction.",
+      "nonvacuity": "For n at least three, the distinct board vertices (0,0) and (1,0) satisfy the two distance conditions.",
+      "quantifiers": "The coordinate distance is applied to the two coordinates of each pair of board vertices.",
+      "scope_and_credit": "The coordinate formula spells out the toroidal king graph used for the coefficients in OEIS A394697 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty set is counted at k equal to zero. Cardinalities above the number of vertices contribute zero.",
+      "clause": "cardinality-coefficient",
+      "conclusion": "The final Finset.card is the number of independent sets of exact size k, the coefficient of degree k.",
+      "definitions": "The powerset filter checks every pair in each subset for nonadjacency. A second filter retains the subsets whose cardinality equals k.",
+      "dependencies": "These counts depend on the board, toroidal adjacency, the powerset construction, and the finite-set cardinality filter.",
+      "hypotheses": "The subsets come from the finite toroidal board, and the adjacency relation already excludes self-adjacency.",
+      "nonvacuity": "For an admissible side the empty set gives the constant term one and the singleton sets give a positive linear coefficient.",
+      "quantifiers": "For each side n and natural cardinality k, the coefficient counts all independent subsets of that cardinality.",
+      "scope_and_credit": "The coefficient interpretation expands the independence polynomial expression used in OEIS A394697 NAME.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The range includes degree zero and the full board size. Degrees unattained by independent sets contribute zero.",
+      "clause": "coefficient-maximum",
+      "conclusion": "The resulting natural number is the largest coefficient of the toroidal independence polynomial.",
+      "definitions": "Finset.range of n squared plus one contains precisely the required cardinalities, and the finite supremum in the naturals is their maximum.",
+      "dependencies": "The maximum uses a394697Coefficient at each cardinality of the bounded finite natural range.",
+      "hypotheses": "Every independent subset has cardinality at most the board size n squared, so the range covers every possible degree.",
+      "nonvacuity": "The range always contains zero, and the empty independent set makes the maximum at least one.",
+      "quantifiers": "For each admissible n, the maximum ranges over all integral cardinalities from zero through n squared inclusive.",
+      "scope_and_credit": "OEIS A394697 NAME gives this maximum. Its n equals three EXAMPLE gives the peak nine for the complete graph on nine vertices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m equal to one there are no large-tile anchors and one unit tiling. At m equal to two, the unique large-tile anchor may be used or omitted.",
+      "clause": "free-square-tilings",
+      "conclusion": "The cardinality of the allowed anchor placements expresses the tiling count in the manuscript by unique unit completion.",
+      "definitions": "A large tile is the Cartesian product of two consecutive coordinates in each direction. Distinct anchors are compatible exactly when their tiles are disjoint.",
+      "dependencies": "The count uses the finite independent-subset filter with a tile-overlap relation and ordinary, bounded coordinates.",
+      "hypotheses": "Anchors in the board of side m minus one keep all large tiles inside the ordinary board. Uncovered cells each receive a unit tile.",
+      "nonvacuity": "The empty set of large-tile anchors is permitted on every positive side and represents the all-unit tiling.",
+      "quantifiers": "For each positive integer side m, the count covers every finite set of valid anchors for its large square tiles.",
+      "scope_and_credit": "The fixed archive identifies this encoding with the A063443 count in the mathematical reading. Its separate Lean partition-type bijection remains an independent question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The total definition at zero lies outside the positive board sizes and does not occur in any sufficiently large tail.",
+      "clause": "tiling-root-limit",
+      "conclusion": "The resulting constant is the limit of the ordinary tiling roots. The fixed upstream text establishes their convergence before identifying its limUnder.",
+      "definitions": "Lean first coerces the tiling count to a real number and takes its real power with exponent the reciprocal of the real square of the side.",
+      "dependencies": "The constant uses a394697TilingCount and limUnder atTop. The fixed upstream declaration uses a063443 and provides the existence evidence in its convergence proof.",
+      "hypotheses": "The mathematical indexing starts at m equal to one where the area is positive. Removing the initial index zero leaves the atTop limit unchanged.",
+      "nonvacuity": "The all-unit tiling makes the base positive for every positive m, so the square-area root is a positive real.",
+      "quantifiers": "The root sequence for the reference constant is taken as the natural side m tends to infinity.",
+      "scope_and_credit": "The archived source identifies A247413 from the A063443 tiling sequence. This definition retains the independently specified reference constant.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The threshold can be raised to three without affecting convergence. The tail contains every sufficiently large odd and even side.",
+      "clause": "all-integer-peak-limit",
+      "conclusion": "The strict epsilon inequality is the positive convergence claim in OEIS A394697, with the independently specified constant on the comparison side.",
+      "definitions": "The sequence is the area root of a394697Peak and the comparison point is a394697TilingLimit. Absolute value measures real distance.",
+      "dependencies": "The target uses the two root sequences through the finite coefficient maximum and the ordinary tiling count definitions.",
+      "hypotheses": "The tolerance is strictly positive and the threshold ensures the source domain of admissible board sides.",
+      "nonvacuity": "The tail is unbounded for every witness N. In particular the inequality must hold at N and at each larger side for the given tolerance.",
+      "quantifiers": "Every positive real epsilon has a natural threshold N at least three. The estimate must hold for every natural n at least N.",
+      "scope_and_credit": "Vaclav Kotesovec posed the convergence conjecture in OEIS A394697 COMMENTS on May 6, 2026. The fixed TrureTuring result proves the corresponding epsilon statement.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest admissible toroidal side is three, and the m equal to one tiling board permits only its unit tile.",
+      "clause": "board-size-domains",
+      "conclusion": "The asymptotic statement therefore has exactly the toroidal and ordinary board domains described in the assumptions.",
+      "definitions": "Both side lengths are natural numbers in Lean, with the graph bound explicit in the target and the tiling index taken atTop.",
+      "dependencies": "The larger-index quantifier and atTop preserve positivity of the square area throughout the relevant tails.",
+      "hypotheses": "The condition 3 ≤ N imposes n ≥ 3 for each compared torus. The single extra m equal to zero in the total tiling function is eventually absent.",
+      "nonvacuity": "Both indexing domains are unbounded, and both count constructions permit their empty selected subsets.",
+      "quantifiers": "The toroidal limit ranges over the integer tail starting at three and the reference limit takes the tiling count through positive integer sides.",
+      "scope_and_credit": "The toroidal lower bound agrees with A394697 OFFSET. The ordinary board domain is the positive-side tiling reading of A063443.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e43e305a5bb25327880d1d5d81a147c7ba79ce3ef3205744b63dcd0f4e656bb6",
+  "repository": "lean4human/L4H-20261210-143820-BB54-oeis-a394697-toroidal-king-peak-entropy",
+  "reviewer_operation": "site-review-fIqpt5YqLA8fP53wznlfKH2HFFb9cdGNsPR10su_BoY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The A394697 NAME, OFFSET and May 6 COMMENTS fix the coefficient sequence, starting side and named limit. The frozen manuscript expands the graph and the A063443 tiling count identified in the fixed archive. The audited passages cover both side domains, cyclic adjacency, every cardinality coefficient, the maximum, unit completion, the independently defined reference limit and the positive all-integer epsilon tail. The numerical range and the partition-type bijection have their own source coordinates and proof obligations.",
+  "source_digest": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c",
+  "target_id": "proposition"
+}
