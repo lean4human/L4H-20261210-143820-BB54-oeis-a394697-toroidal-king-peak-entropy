@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 3$, let $G_n$ be the toroidal king graph on $\\{0,\\ldots,n-1\\}^2$.",
+      "id": "torus-board",
+      "lean_fragment": "def a394697Board (n : ℕ) : Finset (ℕ × ℕ) := (range n) ×ˢ (range n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i,j\\in\\{0,\\ldots,n-1\\}$, put $d_n(i,j)=\\min\\{|i-j|,n-|i-j|\\}$. Two distinct vertices are adjacent when their distances in both coordinates are at most $1$.",
+      "id": "torus-adjacency",
+      "lean_fragment": "def a394697Gap (a b : ℕ) : ℕ := (a - b) + (b - a)\n\ndef a394697TorusAdjacent (n : ℕ) (u v : ℕ × ℕ) : Prop :=\n  u ≠ v ∧ min (a394697Gap u.1 v.1) (n - a394697Gap u.1 v.1) ≤ 1 ∧\n    min (a394697Gap u.2 v.2) (n - a394697Gap u.2 v.2) ≤ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_{n,k}$ count the independent sets of $G_n$ of size $k$.",
+      "id": "cardinality-coefficient",
+      "lean_fragment": "noncomputable def a394697IndependentSets (b : Finset (ℕ × ℕ))\n    (adj : (ℕ × ℕ) → (ℕ × ℕ) → Prop) : Finset (Finset (ℕ × ℕ)) := by\n  classical\n  exact b.powerset.filter fun s => ∀ u ∈ s, ∀ v ∈ s, ¬ adj u v\n\nnoncomputable def a394697Coefficient (n k : ℕ) : ℕ := by\n  classical\n  exact ((a394697IndependentSets (a394697Board n) (a394697TorusAdjacent n)).filter\n    fun s => s.card = k).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define\n$$\na(n)=\\max_{0\\le k\\le n^2} c_{n,k},\n$$\nthe largest coefficient of the independence polynomial of $G_n$.",
+      "id": "coefficient-maximum",
+      "lean_fragment": "noncomputable def a394697Peak (n : ℕ) : ℕ :=\n  (range (n ^ 2 + 1)).sup (a394697Coefficient n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $b(m)$ count the tilings of an ordinary $m\\times m$ square grid by $1\\times 1$ and $2\\times 2$ squares, as in OEIS A063443. A tiling is specified by the lower-left cells of its pairwise disjoint $2\\times 2$ squares, with a unit square in every uncovered cell.",
+      "id": "free-square-tilings",
+      "lean_fragment": "def a394697SquareTile (u : ℕ × ℕ) : Finset (ℕ × ℕ) :=\n  ({u.1, u.1 + 1} : Finset ℕ) ×ˢ ({u.2, u.2 + 1} : Finset ℕ)\n\n/-- The uncovered cells each receive their unique unit tile. -/\nnoncomputable def a394697TilingPlacements (m : ℕ) : Finset (Finset (ℕ × ℕ)) :=\n  a394697IndependentSets (a394697Board (m - 1))\n    (fun u v => u ≠ v ∧ ¬ Disjoint (a394697SquareTile u) (a394697SquareTile v))\n\nnoncomputable def a394697TilingCount (m : ℕ) : ℕ := (a394697TilingPlacements m).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $\\lambda=\\lim_{m\\to\\infty} b(m)^{1/m^2}$ for the growth constant in OEIS A247413.",
+      "id": "tiling-root-limit",
+      "lean_fragment": "noncomputable def a394697RootGrowth (a : ℕ → ℕ) (n : ℕ) : ℝ :=\n  (a n : ℝ) ^ ((n : ℝ) ^ 2)⁻¹\n\nnoncomputable def a394697TilingLimit : ℝ :=\n  limUnder atTop (a394697RootGrowth a394697TilingCount)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that\n$$\n\\lim_{n\\to\\infty} a(n)^{1/n^2}=\\lambda,\n$$\nas $n$ ranges over all integers $n\\ge 3$.",
+      "id": "all-integer-peak-limit",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 3 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → |a394697RootGrowth a394697Peak n - a394697TilingLimit| < ε",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The toroidal side length $n$ ranges over integers $n\\ge 3$. The tiling sequence counts tilings of ordinary square boards of integer side length $m\\ge 1$.",
+      "id": "board-size-domains",
+      "lean_fragment": "noncomputable def a394697TilingPlacements (m : ℕ) : Finset (Finset (ℕ × ℕ)) :=\n  a394697IndependentSets (a394697Board (m - 1))\n    (fun u v => u ≠ v ∧ ¬ Disjoint (a394697SquareTile u) (a394697SquareTile v))\n\nnoncomputable def a394697TilingCount (m : ℕ) : ℕ := (a394697TilingPlacements m).card\n\nnoncomputable def a394697RootGrowth (a : ℕ → ℕ) (n : ℕ) : ℝ :=\n  (a n : ℝ) ^ ((n : ℝ) ^ 2)⁻¹\n\nnoncomputable def a394697TilingLimit : ℝ :=\n  limUnder atTop (a394697RootGrowth a394697TilingCount)\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 3 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → |a394697RootGrowth a394697Peak n - a394697TilingLimit| < ε",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f19e9c5988d552b30752181e0ae60e88a0f996d1",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the comparison as an epsilon limit over every sufficiently large integer side. It defines the reference constant from disjoint large-tile placements with unit completion.",
+      "credit": "Todd Hildebrant authored the OEIS A394697 entry. Vaclav Kotesovec proposed the limit on May 6, 2026. The fixed TrureTuring declaration records the full convergence proof.",
+      "motivation": "The most populous cardinality class of independent sets describes the peak of the toroidal independence polynomial. The conjecture compares its growth per cell with ordinary square tilings.",
+      "statement": "For each integer $n\\ge 3$, let $G_n$ be the toroidal king graph on $\\{0,\\ldots,n-1\\}^2$. For $i,j\\in\\{0,\\ldots,n-1\\}$, put $d_n(i,j)=\\min\\{|i-j|,n-|i-j|\\}$. Two distinct vertices are adjacent when their distances in both coordinates are at most $1$.\n\nLet $c_{n,k}$ count the independent sets of $G_n$ of size $k$. Define\n$$\na(n)=\\max_{0\\le k\\le n^2} c_{n,k},\n$$\nthe largest coefficient of the independence polynomial of $G_n$.\n\nLet $b(m)$ count the tilings of an ordinary $m\\times m$ square grid by $1\\times 1$ and $2\\times 2$ squares, as in OEIS A063443. A tiling is specified by the lower-left cells of its pairwise disjoint $2\\times 2$ squares, with a unit square in every uncovered cell. Write $\\lambda=\\lim_{m\\to\\infty} b(m)^{1/m^2}$ for the growth constant in OEIS A247413.\n\nProve that\n$$\n\\lim_{n\\to\\infty} a(n)^{1/n^2}=\\lambda,\n$$\nas $n$ ranges over all integers $n\\ge 3$.",
+      "title": "Kotesovec’s conjecture on the peak coefficient of the toroidal king independence polynomial"
+    },
+    "zh": {
+      "contribution": "Lean 目标以正实数误差和整数阈值陈述极限，覆盖阈值以上的每一个边长。比较常数由互不重叠的大方块放置数及唯一的单位方块补全确定。",
+      "credit": "Todd Hildebrant 编录 OEIS A394697。Vaclav Kotesovec 于 2026 年 5 月 6 日提出极限猜想。TrureTuring 固定声明给出完整的收敛证明。",
+      "motivation": "环面王图中独立集数最多的基数层对应独立多项式的峰值。原猜想将该峰值的每格指数增长率与普通正方形棋盘的铺砌增长率比较。",
+      "statement": "对每个整数 $n\\ge 3$，在顶点集 $\\{0,\\ldots,n-1\\}^2$ 上定义环面王图 $G_n$。对 $i,j\\in\\{0,\\ldots,n-1\\}$，设 $d_n(i,j)=\\min\\{|i-j|,n-|i-j|\\}$。两个不同的顶点相邻，当且仅当它们在两个坐标上的循环距离均至多为 $1$。\n\n令 $c_{n,k}$ 为 $G_n$ 中恰有 $k$ 个顶点的独立集数。定义\n$$\na(n)=\\max_{0\\le k\\le n^2} c_{n,k},\n$$\n即 $G_n$ 的独立多项式的最大系数。\n\n令 $b(m)$ 为用 $1\\times 1$ 和 $2\\times 2$ 正方形铺满普通 $m\\times m$ 方格棋盘的方法数，即 OEIS A063443。给定所有互不重叠的 $2\\times 2$ 正方形的左下角格子，再用单位正方形填满其余格子，便唯一确定一种铺法。记 $\\lambda=\\lim_{m\\to\\infty} b(m)^{1/m^2}$ 为 OEIS A247413 的增长常数。\n\n证明\n$$\n\\lim_{n\\to\\infty} a(n)^{1/n^2}=\\lambda,\n$$\n其中 $n$ 遍历所有满足 $n\\ge 3$ 的整数。",
+      "title": "Kotesovec 关于环面王图独立多项式峰值系数的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-143820-BB54-oeis-a394697-toroidal-king-peak-entropy",
+  "review_scope": {
+    "boundary_cases": "The first toroidal side is three and gives the complete graph on nine vertices. Distinctness excludes loops, degree zero remains in the maximum, and m equal to one has the unique all-unit tiling.",
+    "correspondence": {
+      "conclusion": "The area root of the toroidal peak coefficient converges to the independently defined ordinary tiling growth constant through every sufficiently large side.",
+      "correspondence": "The finite powerset filter gives the cardinality coefficients, the finite supremum selects their peak, and the absolute-error tail expresses convergence to the independently defined tiling limit.",
+      "definitions": "The vertex set is the square of a bounded integer range. Each cyclic distance is the smaller of the direct coordinate gap and its complement. The reference count uses disjoint two-by-two squares on an ordinary board and unit completion.",
+      "hypotheses": "Toroidal sides are integers at least three and ordinary tiling sides are positive integers. An arbitrary real tolerance in the limit formulation is strictly positive.",
+      "reviewer": "site-review-fIqpt5YqLA8fP53wznlfKH2HFFb9cdGNsPR10su_BoY",
+      "scope": "The registered target answers the May 6 convergence conjecture. The numerical enclosure and the conventional partition-type bijection are separate questions with their own proof obligations.",
+      "source_statement": "OEIS A394697 NAME takes the largest coefficient on the toroidal king graph. OFFSET starts at three and COMMENTS gives the conjecture that its square-area root tends to A247413."
+    },
+    "dependencies": "The statement uses finite subsets, finite maxima, real powers and the atTop limit. The cited convergence declaration establishes convergence of the tiling roots in its proof of the named constant comparison.",
+    "domains": "Board sides, coordinates and vertex cardinalities use natural numbers. Roots, their limiting value and the tolerance are real numbers. Coordinates and cardinalities are bounded by the respective finite ranges.",
+    "nonvacuity": "Admissible integer sides are unbounded, the empty independent set gives a positive peak, and the empty placement of large tiles gives a positive tiling count.",
+    "preparer": "site-publication-f19e9c5988d552b30752181e0ae60e88a0f996d1",
+    "reviewer": "site-review-fIqpt5YqLA8fP53wznlfKH2HFFb9cdGNsPR10su_BoY",
+    "source_sha256": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c",
+    "target_digest": "4c1615d7c1676152c6da2af71b5945c79a04240e151963406837f49cda9dd92a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Vaclav Kotesovec"
+    ],
+    "locator": "OEIS A394697, COMMENTS (%C), the line “Conjecture: a(n)^(1/n^2) tends to A247413.” credited to Vaclav Kotesovec on May 6, 2026. NAME (%N) and OFFSET (%O) specify the sequence and its starting index. The fixed Blueprint records this source as OEIS revision 24.",
+    "path": "README.md",
+    "prior_credit": "Todd Hildebrant authored the counting entry and supplied the transfer-operator context. Vaclav Kotesovec proposed the limit on May 6, 2026. TrureTuring’s fixed declaration ToroidalKingsPeakEntropy.result proves convergence to the independently defined A247413 tiling limit over all sufficiently large integer side lengths.",
+    "revision": "f19e9c5988d552b30752181e0ae60e88a0f996d1",
+    "sha256": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c"
+  },
+  "source_digest": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c",
+  "sources": {
+    "README.md": {
+      "sha256": "82584d608a9655bca5405bc3e99f8d29527ab7649470ce55ca98d79f947fc03c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset Filter\n\ndef a394697Gap (a b : ℕ) : ℕ := (a - b) + (b - a)\n\ndef a394697TorusAdjacent (n : ℕ) (u v : ℕ × ℕ) : Prop :=\n  u ≠ v ∧ min (a394697Gap u.1 v.1) (n - a394697Gap u.1 v.1) ≤ 1 ∧\n    min (a394697Gap u.2 v.2) (n - a394697Gap u.2 v.2) ≤ 1\n\ndef a394697Board (n : ℕ) : Finset (ℕ × ℕ) := (range n) ×ˢ (range n)\n\nnoncomputable def a394697IndependentSets (b : Finset (ℕ × ℕ))\n    (adj : (ℕ × ℕ) → (ℕ × ℕ) → Prop) : Finset (Finset (ℕ × ℕ)) := by\n  classical\n  exact b.powerset.filter fun s => ∀ u ∈ s, ∀ v ∈ s, ¬ adj u v\n\nnoncomputable def a394697Coefficient (n k : ℕ) : ℕ := by\n  classical\n  exact ((a394697IndependentSets (a394697Board n) (a394697TorusAdjacent n)).filter\n    fun s => s.card = k).card\n\nnoncomputable def a394697Peak (n : ℕ) : ℕ :=\n  (range (n ^ 2 + 1)).sup (a394697Coefficient n)\n\ndef a394697SquareTile (u : ℕ × ℕ) : Finset (ℕ × ℕ) :=\n  ({u.1, u.1 + 1} : Finset ℕ) ×ˢ ({u.2, u.2 + 1} : Finset ℕ)\n\n/-- The uncovered cells each receive their unique unit tile. -/\nnoncomputable def a394697TilingPlacements (m : ℕ) : Finset (Finset (ℕ × ℕ)) :=\n  a394697IndependentSets (a394697Board (m - 1))\n    (fun u v => u ≠ v ∧ ¬ Disjoint (a394697SquareTile u) (a394697SquareTile v))\n\nnoncomputable def a394697TilingCount (m : ℕ) : ℕ := (a394697TilingPlacements m).card\n\nnoncomputable def a394697RootGrowth (a : ℕ → ℕ) (n : ℕ) : ℝ :=\n  (a n : ℝ) ^ ((n : ℝ) ^ 2)⁻¹\n\nnoncomputable def a394697TilingLimit : ℝ :=\n  limUnder atTop (a394697RootGrowth a394697TilingCount)\n\ndef wishpool_target_prop : Prop :=\n  ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, 3 ≤ N ∧\n    ∀ n : ℕ, N ≤ n → |a394697RootGrowth a394697Peak n - a394697TilingLimit| < ε\n",
+    "state": "preparing",
+    "target_digest": "4c1615d7c1676152c6da2af71b5945c79a04240e151963406837f49cda9dd92a"
+  },
+  "target_id": "proposition"
+}
